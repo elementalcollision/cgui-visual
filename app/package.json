@@ -2,7 +2,7 @@
   "name": "quayside",
   "description": "Quayside: desktop GUI for Apple's container runtime",
   "private": true,
-  "version": "0.7.4",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",

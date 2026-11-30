@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.0.0] - Unreleased
+## [1.0.0] — Unreleased
 
 ### Changed
 
@@ -34,6 +34,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Copies on 0.7.4 or later find this release through the in-app updater.
   Copies older than 0.7.4 need a manual reinstall.
+
+### Internal
+
+- The updater now tries the `quayside` update address first. The old
+  `cgui-visual` address, which stops working after the rename, stays listed
+  as a fallback that a later release can drop.
+- Dependency updates: `toml` 1.2.3 (a parser fix that limits how deeply
+  keys can nest), and the build tools vite 8.4.0, vitest 5.1.2 and
+  `@types/react` 19.3.3.
 
 ## [0.7.4] — 2026-11-23
 
