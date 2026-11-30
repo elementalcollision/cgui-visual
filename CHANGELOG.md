@@ -7,6 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - Unreleased
+
+### Changed
+
+- **The app is now called Quayside** (it was cgui-visual). The name, the Dock
+  icon, the menu-bar icon and all on-screen text change, and the app file is
+  now `Quayside.app`. The separate `cgui` terminal app keeps its name.
+- **Updated copies rename themselves.** After an in-app update, the app
+  renames its own file from `cgui.app` to `Quayside.app` the first time it
+  launches. It skips Homebrew installs, because Homebrew's record of the
+  install expects `cgui.app`.
+- **The Homebrew cask is now `quayside`** (it was `cgui-visual`). The tap
+  keeps its name, so a new install is
+  `brew install --cask elementalcollision/cgui-visual/quayside`. Existing
+  Homebrew installs move to the new cask on `brew update`; run
+  `brew reinstall --cask quayside` to get the new file name.
+- **Settings, history and permissions carry over.** The bundle identifier
+  (`dev.cgui.gui`) and the config folders (`~/.config/cgui` and
+  `~/.config/cgui-gui`) are unchanged.
+- **The repository moved** to `elementalcollision/quayside`, and release
+  assets are now named `Quayside_<ver>_universal.dmg`, `.app.tar.gz` and
+  `.sig`. GitHub redirects the old repository address.
+
+### Notes
+
+- Copies on 0.7.4 or later find this release through the in-app updater.
+  Copies older than 0.7.4 need a manual reinstall.
+
 ## [0.7.4] — 2026-11-23
 
 ### Changed
@@ -633,22 +661,23 @@ Initial macOS-only release. Tauri + React + TypeScript GUI for Apple's
   binary. Apple's `container` CLI is similarly optional but required for
   any real data.
 
-[Unreleased]: https://github.com/elementalcollision/cgui-visual/compare/v0.7.4...HEAD
-[0.7.4]: https://github.com/elementalcollision/cgui-visual/compare/v0.7.3...v0.7.4
-[0.7.3]: https://github.com/elementalcollision/cgui-visual/compare/v0.7.2...v0.7.3
-[0.7.2]: https://github.com/elementalcollision/cgui-visual/compare/v0.7.1...v0.7.2
-[0.7.1]: https://github.com/elementalcollision/cgui-visual/compare/v0.7.0...v0.7.1
-[0.7.0]: https://github.com/elementalcollision/cgui-visual/compare/v0.6.2...v0.7.0
-[0.6.2]: https://github.com/elementalcollision/cgui-visual/compare/v0.6.1...v0.6.2
-[0.6.1]: https://github.com/elementalcollision/cgui-visual/compare/v0.6.0...v0.6.1
-[0.6.0]: https://github.com/elementalcollision/cgui-visual/compare/v0.5.4...v0.6.0
-[0.5.4]: https://github.com/elementalcollision/cgui-visual/compare/v0.5.3...v0.5.4
-[0.5.3]: https://github.com/elementalcollision/cgui-visual/compare/v0.5.2...v0.5.3
-[0.5.2]: https://github.com/elementalcollision/cgui-visual/compare/v0.5.1...v0.5.2
-[0.5.1]: https://github.com/elementalcollision/cgui-visual/compare/v0.5.0...v0.5.1
-[0.5.0]: https://github.com/elementalcollision/cgui-visual/compare/v0.4.0...v0.5.0
-[0.4.0]: https://github.com/elementalcollision/cgui-visual/compare/v0.3.0...v0.4.0
-[0.3.0]: https://github.com/elementalcollision/cgui-visual/compare/v0.2.5...v0.3.0
-[0.2.5]: https://github.com/elementalcollision/cgui-visual/compare/v0.2.4...v0.2.5
-[0.1.1]: https://github.com/elementalcollision/cgui-visual/compare/v0.1.0...v0.1.1
-[0.1.0]: https://github.com/elementalcollision/cgui-visual/releases/tag/v0.1.0
+[Unreleased]: https://github.com/elementalcollision/quayside/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/elementalcollision/quayside/compare/v0.7.4...v1.0.0
+[0.7.4]: https://github.com/elementalcollision/quayside/compare/v0.7.3...v0.7.4
+[0.7.3]: https://github.com/elementalcollision/quayside/compare/v0.7.2...v0.7.3
+[0.7.2]: https://github.com/elementalcollision/quayside/compare/v0.7.1...v0.7.2
+[0.7.1]: https://github.com/elementalcollision/quayside/compare/v0.7.0...v0.7.1
+[0.7.0]: https://github.com/elementalcollision/quayside/compare/v0.6.2...v0.7.0
+[0.6.2]: https://github.com/elementalcollision/quayside/compare/v0.6.1...v0.6.2
+[0.6.1]: https://github.com/elementalcollision/quayside/compare/v0.6.0...v0.6.1
+[0.6.0]: https://github.com/elementalcollision/quayside/compare/v0.5.4...v0.6.0
+[0.5.4]: https://github.com/elementalcollision/quayside/compare/v0.5.3...v0.5.4
+[0.5.3]: https://github.com/elementalcollision/quayside/compare/v0.5.2...v0.5.3
+[0.5.2]: https://github.com/elementalcollision/quayside/compare/v0.5.1...v0.5.2
+[0.5.1]: https://github.com/elementalcollision/quayside/compare/v0.5.0...v0.5.1
+[0.5.0]: https://github.com/elementalcollision/quayside/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/elementalcollision/quayside/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/elementalcollision/quayside/compare/v0.2.5...v0.3.0
+[0.2.5]: https://github.com/elementalcollision/quayside/compare/v0.2.4...v0.2.5
+[0.1.1]: https://github.com/elementalcollision/quayside/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/elementalcollision/quayside/releases/tag/v0.1.0

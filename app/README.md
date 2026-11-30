@@ -1,7 +1,8 @@
-# cgui — desktop GUI (macOS)
+# Quayside — desktop GUI (macOS)
 
-Tauri + React + TypeScript GUI for [`cgui`](https://github.com/elementalcollision/cgui) /
-Apple's [`container`](https://github.com/apple/container) CLI.
+Quayside (formerly cgui-visual) is a Tauri + React + TypeScript GUI for
+Apple's [`container`](https://github.com/apple/container) CLI. It is the
+visual companion to the [`cgui`](https://github.com/elementalcollision/cgui) TUI.
 
 **macOS-only.** The host runtime (`container`) is Apple-specific, so this
 GUI only ships for macOS — Windows/Linux paths were intentionally removed.
@@ -88,24 +89,30 @@ The in-app **Updates** modal uses
 download and install signed updates. The flow:
 
 1. Release workflow (`release.yml`) builds a universal-binary `.app` and
-   uploads `cgui_<ver>_universal.app.tar.gz` + `.sig` to the GitHub
+   uploads `Quayside_<ver>_universal.app.tar.gz` + `.sig` to the GitHub
    Release. The `.sig` is a [minisign](https://jedisct1.github.io/minisign/)
    signature produced by `tauri-action` using the private key in
    `TAURI_SIGNING_PRIVATE_KEY`.
 2. Updater-manifest workflow (`updater-manifest.yml`) fires on release
    publish, fetches the assets, and writes a `latest.json` to GitHub
-   Pages at `https://elementalcollision.github.io/cgui-visual/updates/latest.json`.
+   Pages at `https://elementalcollision.github.io/quayside/updates/latest.json`.
 3. The app, launched by the user, polls that URL when they open the
    Updates modal and click **Install**. The plugin verifies the signature
    against the public key baked into `tauri.conf.json` before applying.
 
-The updater lists a second address,
-`https://elementalcollision.github.io/quayside/updates/latest.json`. It is
-the bridge for the planned rename of this repository to `quayside`: a GitHub
-Pages address follows the repository's name, so after the rename the first
-address returns 404 and the updater moves on to the second (it tries the
-addresses in order and skips one that fails). Keep both until every copy in
-use is on a release that lists the second one; see
+The updater lists two addresses and tries them in order, skipping one that
+fails:
+
+- `https://elementalcollision.github.io/quayside/updates/latest.json`, the
+  current one.
+- `https://elementalcollision.github.io/cgui-visual/updates/latest.json`,
+  the address before the rename. A GitHub Pages address follows the
+  repository's name, so this one returns 404 once the repository is renamed.
+  It stays listed only as a fallback and can be dropped in a later release.
+
+0.7.4 added the `quayside` address as a bridge, so copies on 0.7.4 or later
+find 1.0.0 after the rename. Copies older than 0.7.4 list only the old
+address and need a manual reinstall. See
 [`docs/brand/README.md`](../docs/brand/README.md).
 
 ### Setup (once)
