@@ -141,7 +141,7 @@ describe('DialogBackdrop', () => {
 
 describe('real modals expose dialogs', () => {
   it.each([
-    ['Doctor', <DoctorModal key="d" t={t} onClose={() => {}} />, 'cgui doctor'],
+    ['Doctor', <DoctorModal key="d" t={t} onClose={() => {}} />, 'Doctor'],
     ['Help', <HelpModal key="h" t={t} onClose={() => {}} />, 'Keyboard shortcuts'],
     ['Run image', <RunImageModal key="r" t={t} image="alpine" onLaunched={() => {}} onClose={() => {}} />, 'Run image'],
   ])('%s modal is a labelled dialog', (_n, el, name) => {

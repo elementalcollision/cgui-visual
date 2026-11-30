@@ -5,6 +5,7 @@ import { memo, useEffect, useRef } from 'react';
 import type { ButtonHTMLAttributes, CSSProperties, MouseEvent, ReactNode } from 'react';
 import type { ThemeTokens } from './theme';
 import type { ContainerStatus, Tab } from './types';
+import quaysideIcon from './assets/quayside-icon.svg';
 
 // ─── utils ─────────────────────────────────────────────────────────────
 export function fmtBytes(gib: number, unit = 'GiB'): string {
@@ -173,16 +174,18 @@ export function Sidebar({ tab, setTab, collapsed, t, onSettings, onDoctor, runni
   const w = collapsed ? 56 : 220;
   return (
     <div style={{ width: w, flexShrink: 0, background: t.surfaceAlt, borderRight: `1px solid ${t.border}`, display: 'flex', flexDirection: 'column', padding: collapsed ? '12px 8px' : '14px 12px', gap: 4, transition: 'width .2s' }}>
-      {!collapsed && (
-        <div style={{ padding: '4px 8px 12px', display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div style={{ width: 22, height: 22, borderRadius: 5, background: t.fg1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: t.bg, fontFamily: t.mono, fontSize: 11, fontWeight: 700 }}>C</div>
-          <div style={{ fontSize: 14, fontWeight: 600, color: t.fg1 }}>cgui</div>
-          {/* App version pulled from package.json at build time via the
-              Vite `define` (__APP_VERSION__). Matches the version on
-              the macOS About panel and on GitHub Releases. */}
-          <div style={{ marginLeft: 'auto', fontSize: 10, color: t.fg3, fontFamily: t.mono }}>{__APP_VERSION__}</div>
-        </div>
-      )}
+      <div style={{ padding: collapsed ? '4px 0 12px' : '4px 8px 12px', display: 'flex', alignItems: 'center', justifyContent: collapsed ? 'center' : 'flex-start', gap: 10 }}>
+        <img src={quaysideIcon} width={22} height={22} alt={collapsed ? 'Quayside' : ''} style={{ display: 'block', flexShrink: 0 }} />
+        {!collapsed && (
+          <>
+            <div style={{ fontSize: 14, fontWeight: 600, color: t.fg1 }}>Quayside</div>
+            {/* App version pulled from package.json at build time via the
+                Vite `define` (__APP_VERSION__). Matches the version on
+                the macOS About panel and on GitHub Releases. */}
+            <div style={{ marginLeft: 'auto', fontSize: 10, color: t.fg3, fontFamily: t.mono }}>{__APP_VERSION__}</div>
+          </>
+        )}
+      </div>
       {!collapsed && <Eyebrow t={t}>Resources</Eyebrow>}
       {TABS.map(item => {
         const active = tab === item.key;

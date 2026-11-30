@@ -30,11 +30,11 @@ describe('App integration', () => {
     await screen.findByText('mlperf-inference-llama2');
     await user.click(screen.getByRole('button', { name: /Doctor/ }));
     // Modal header.
-    expect(await screen.findByText('cgui doctor')).toBeInTheDocument();
+    expect(await screen.findByRole('dialog', { name: 'Doctor' })).toBeInTheDocument();
     // Summary line from the fixture set.
     expect(await screen.findByText(/6 passed · 2 warnings · 0 failures/)).toBeInTheDocument();
     await user.keyboard('{Escape}');
-    expect(screen.queryByText('cgui doctor')).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog', { name: 'Doctor' })).not.toBeInTheDocument();
   });
 
   it('Pull image button opens the pull modal in idle state', async () => {

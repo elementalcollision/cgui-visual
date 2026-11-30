@@ -46,7 +46,7 @@ export function UpdateModal({ t, onClose }: { t: ThemeTokens; onClose: () => voi
           <Icon name="download" size={18} color={t.warning} />
           <div style={{ flex: 1, minWidth: 0 }}>
             {/* Header now leads with the companion name so users don't
-                read this as a cgui-visual self-update prompt. */}
+                read this as a Quayside self-update prompt. */}
             <div style={{ fontSize: 15, fontWeight: 600, color: t.fg1 }}>
               {u.component} update available
             </div>
@@ -65,10 +65,10 @@ export function UpdateModal({ t, onClose }: { t: ThemeTokens; onClose: () => voi
           <pre style={{ margin: 0, fontFamily: t.mono, fontSize: 12, lineHeight: 1.6, color: t.fg2, whiteSpace: 'pre-wrap' }}>{u.notes}</pre>
         </div>
         <div style={{ padding: '12px 22px', borderTop: `1px solid ${t.border}`, display: 'flex', alignItems: 'center', gap: 8, background: t.surfaceAlt }}>
-          {/* Disambiguation footnote: cgui-visual self-updates via a
+          {/* Disambiguation footnote: Quayside self-updates via a
               different surface (the in-app updater banner). */}
           <span style={{ fontSize: 11, color: t.fg3, fontFamily: t.mono }}>
-            cgui-visual updates separately via the in-app updater.
+            Quayside updates separately via the in-app updater.
           </span>
           <div style={{ flex: 1 }} />
           <button style={{ ...pillBtn(t), padding: '6px 14px' }} onClick={onClose}>Dismiss</button>

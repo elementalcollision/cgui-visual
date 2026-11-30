@@ -665,10 +665,10 @@ export function StacksView({ t, search, onGraph }: {
     try {
       const { open } = await import('@tauri-apps/plugin-dialog');
       const picked = await open({
-        title: 'Restore a cgui snapshot',
+        title: 'Restore a snapshot',
         multiple: false,
         directory: false,
-        filters: [{ name: 'cgui snapshot', extensions: ['json'] }],
+        filters: [{ name: 'Snapshot', extensions: ['json'] }],
       });
       path = typeof picked === 'string' ? picked : null;
     } catch {
@@ -994,7 +994,7 @@ export function LogsView({ t, target }: { t: ThemeTokens; target?: string }) {
     const safeTarget = (target ?? 'all').replace(/[^a-zA-Z0-9._-]/g, '_');
     const a = document.createElement('a');
     a.href = url;
-    a.download = `cgui-${safeTarget}-${ts}.log`;
+    a.download = `quayside-${safeTarget}-${ts}.log`;
     document.body.appendChild(a);
     a.click();
     a.remove();

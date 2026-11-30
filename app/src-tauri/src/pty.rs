@@ -211,7 +211,7 @@ fn kill_and_reap_async(s: Session) -> thread::JoinHandle<()> {
 }
 
 /// Close every open session. Called on app exit so terminal children don't
-/// outlive cgui. Blocks briefly: kill() is SIGKILL so wait() returns fast.
+/// outlive Quayside. Blocks briefly: kill() is SIGKILL so wait() returns fast.
 pub fn close_all() {
     let sessions: Vec<Session> = match registry().as_mut() {
         Some(map) => map.drain().map(|(_, s)| s).collect(),

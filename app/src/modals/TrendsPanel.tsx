@@ -36,7 +36,7 @@ export function TrendsPanel({ t, container }: { t: ThemeTokens; container: Conta
       <div>
         <WindowChips t={t} windows={windows} active={windowSecs} setActive={setWindowSecs} />
         <Muted t={t}>
-          No history yet for this container. Samples accumulate every 2 s while cgui is running; come back in a few minutes.
+          No history yet for this container. Samples accumulate every 2 s while Quayside is running; come back in a few minutes.
         </Muted>
       </div>
     );

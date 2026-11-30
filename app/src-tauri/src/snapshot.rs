@@ -28,7 +28,7 @@ pub struct Envelope {
     pub version: u32,
     /// ISO-8601 timestamp of when the snapshot was taken.
     pub created_at: String,
-    /// cgui-visual app version string at snapshot time. Diagnostic only.
+    /// Quayside app version string at snapshot time. Diagnostic only.
     pub cgui_version: String,
     /// Stack payload — name + raw TOML body.
     pub stack: SnapshotStack,

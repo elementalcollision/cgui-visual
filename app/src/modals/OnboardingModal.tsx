@@ -54,7 +54,7 @@ export function OnboardingModal({ t, onAvailable, onDismiss }: {
           <Icon name="info" size={22} color={t.warning} />
           <div style={{ flex: 1 }}>
             <div style={{ fontSize: 17, fontWeight: 600, color: t.fg1 }}>Apple <code style={{ background: t.surfaceAlt, padding: '0 4px', borderRadius: 3, fontFamily: t.mono }}>container</code> CLI not detected</div>
-            <div style={{ fontSize: 12, color: t.fg3, marginTop: 4 }}>cgui-visual is showing sample data until the runtime is installed.</div>
+            <div style={{ fontSize: 12, color: t.fg3, marginTop: 4 }}>Quayside is showing sample data until the runtime is installed.</div>
           </div>
         </div>
 

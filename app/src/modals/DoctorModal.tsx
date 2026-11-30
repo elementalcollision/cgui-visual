@@ -102,11 +102,11 @@ export function DoctorModal({ t, onClose }: { t: ThemeTokens; onClose: () => voi
   const warns = checks.filter(c => !c.ok && c.warn).length;
   const fails = checks.filter(c => !c.ok && !c.warn).length;
   return (
-    <Backdrop title="cgui doctor" onClose={onClose}>
+    <Backdrop title="Doctor" onClose={onClose}>
       <div style={{ width: 600, background: t.surface, border: `1px solid ${t.border}`, borderRadius: 12, overflow: 'hidden' }}>
         <div style={{ padding: '16px 22px', borderBottom: `1px solid ${t.border}`, display: 'flex', alignItems: 'center', gap: 12 }}>
           <Icon name="heart" size={18} color={t.success} />
-          <div style={{ flex: 1, fontSize: 15, fontWeight: 600, color: t.fg1 }}>cgui doctor</div>
+          <div style={{ flex: 1, fontSize: 15, fontWeight: 600, color: t.fg1 }}>Doctor</div>
           <button onClick={onClose} style={iconBtn()} aria-label="Close"><Icon name="x" size={16} color={t.fg2} /></button>
         </div>
         <div style={{ padding: '14px 22px', fontFamily: t.mono, fontSize: 12 }}>
