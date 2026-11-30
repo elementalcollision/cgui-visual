@@ -106,13 +106,13 @@ fails:
 - `https://elementalcollision.github.io/quayside/updates/latest.json`, the
   current one.
 - `https://elementalcollision.github.io/cgui-visual/updates/latest.json`,
-  the address copies before the rename used. A GitHub Pages address follows
-  the repository's name, so it stops working once the repository is renamed.
+  the address before the rename. A GitHub Pages address follows the
+  repository's name, so this one returns 404 once the repository is renamed.
+  It stays listed only as a fallback and can be dropped in a later release.
 
-Copies on 0.7.4 or later list the `quayside` address, so they find 1.0.0
-after the rename. Copies older than 0.7.4 list only the old one and need a
-manual reinstall. Keep both addresses until every copy in use is on 0.7.4 or
-later; only then can the old one be dropped. See
+0.7.4 added the `quayside` address as a bridge, so copies on 0.7.4 or later
+find 1.0.0 after the rename. Copies older than 0.7.4 list only the old
+address and need a manual reinstall. See
 [`docs/brand/README.md`](../docs/brand/README.md).
 
 ### Setup (once)

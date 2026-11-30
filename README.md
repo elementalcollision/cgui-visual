@@ -145,9 +145,9 @@ You'll also need Apple's `container` runtime; the app's first-run dialog walks y
 
 ## Upgrading from cgui-visual
 
-Quayside is cgui-visual 1.0.0 under a new name. Your settings, saved log history and macOS permissions carry over: the bundle identifier (`dev.cgui.gui`) and the config folders (`~/.config/cgui` and `~/.config/cgui-gui`) are unchanged.
+Quayside 1.0.0 is the next release of cgui-visual, under a new name. Your settings, saved log history and macOS permissions carry over: the bundle identifier (`dev.cgui.gui`) and the config folders (`~/.config/cgui` and `~/.config/cgui-gui`) are unchanged.
 
-- **In-app update (0.7.4 or later).** Open the Updates dialog and install 1.0.0 as usual. Version 0.7.4 added the second update address that makes this work. After the update, the app renames its own file from `cgui.app` to `Quayside.app` the first time it launches. It skips this step for Homebrew installs, because Homebrew's record of the install expects `cgui.app`.
+- **In-app update (0.7.4 or later).** Choose **Check for Updates…** in the app menu and pick **Install and Relaunch**. Version 0.7.4 added the second update address that makes this work. After the update, the app renames its own file from `cgui.app` to `Quayside.app` the first time it launches. It skips this step for Homebrew installs, because Homebrew's record of the install expects `cgui.app`.
 - **Homebrew.** Nothing to do. `brew update` moves your install to the renamed cask, `quayside`, by itself. If you want the new file name (`Quayside.app` instead of `cgui.app`), run `brew reinstall --cask quayside`.
 - **Older than 0.7.4.** These copies can't find 1.0.0 through the in-app updater. Download the `.dmg` from the [latest release](https://github.com/elementalcollision/quayside/releases/latest) (or install with Homebrew) and replace the old app. Settings and history are picked up as above.
 - **The `cgui` terminal app** is a separate project and keeps its name.
