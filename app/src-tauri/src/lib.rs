@@ -1,3 +1,5 @@
+#[cfg(target_os = "macos")]
+mod bundle_rename;
 mod commands;
 pub mod compose;
 mod doctor;
@@ -231,6 +233,10 @@ pub mod hotkey_cmd {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    // Before any Tauri state exists: may rename the bundle and exit.
+    #[cfg(target_os = "macos")]
+    bundle_rename::run_at_launch();
+
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
