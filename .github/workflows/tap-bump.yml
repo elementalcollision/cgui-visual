@@ -1,7 +1,7 @@
 name: Bump Homebrew tap
 
 # After a release is published, regenerate the Homebrew cask in the
-# elementalcollision/homebrew-quayside tap with the new version and the
+# elementalcollision/homebrew-cgui-visual tap with the new version and the
 # published .dmg's sha256. Keeps the tap in lockstep with releases so it
 # never drifts behind.
 #
@@ -13,6 +13,11 @@ name: Bump Homebrew tap
 # "cgui-visual": "quayside" so existing installs migrate. Later runs just
 # re-render the same file with a new version/sha256 (idempotent).
 #
+# The tap repository deliberately keeps its name: Homebrew 7 follows a
+# renamed tap's GitHub redirect but then clears its trust, so every
+# existing user would have to `brew trust` it again. A cask rename inside
+# the same tap needs no new trust.
+#
 # Trigger model mirrors updater-manifest.yml: the PRIMARY path is the
 # explicit `workflow_dispatch` fired from release.yml's publish-release
 # job, because a release published by GITHUB_TOKEN does NOT fire the
@@ -23,7 +28,7 @@ name: Bump Homebrew tap
 # One-time setup:
 #   The default GITHUB_TOKEN is scoped to THIS repo and cannot push to
 #   the tap. Create a fine-grained Personal Access Token scoped to the
-#   elementalcollision/homebrew-quayside repository with
+#   elementalcollision/homebrew-cgui-visual repository with
 #   Repository permissions -> Contents: Read and write, then add it to
 #   THIS repo's Actions secrets as HOMEBREW_TAP_TOKEN.
 
@@ -47,7 +52,7 @@ jobs:
           TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
         run: |
           if [ -z "$TAP_TOKEN" ]; then
-            echo "::error::HOMEBREW_TAP_TOKEN is not set. Create a fine-grained PAT with Contents: read/write on elementalcollision/homebrew-quayside and add it as a repo secret (see this workflow's header)."
+            echo "::error::HOMEBREW_TAP_TOKEN is not set. Create a fine-grained PAT with Contents: read/write on elementalcollision/homebrew-cgui-visual and add it as a repo secret (see this workflow's header)."
             exit 1
           fi
 
@@ -86,7 +91,7 @@ jobs:
       - name: Checkout tap
         uses: actions/checkout@v7
         with:
-          repository: elementalcollision/homebrew-quayside
+          repository: elementalcollision/homebrew-cgui-visual
           token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
           path: tap
 
