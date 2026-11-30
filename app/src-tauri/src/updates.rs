@@ -280,7 +280,10 @@ mod tests {
     /// fails). Copies that lack it stop getting updates after the rename, so
     /// it must ship, and stay, until every copy in use has it.
     #[test]
-    fn updater_lists_current_then_post_rename_address() {
+    // From 1.0.0 (after the repo rename) the quayside address is the live
+    // one, so it goes first; the old address only 404s and stays as a
+    // fallback. 0.7.4 copies already list both, in the opposite order.
+    fn updater_lists_quayside_then_old_fallback() {
         let conf: serde_json::Value =
             serde_json::from_str(include_str!("../tauri.conf.json")).unwrap();
         let endpoints: Vec<&str> = conf["plugins"]["updater"]["endpoints"]
@@ -292,8 +295,8 @@ mod tests {
         assert_eq!(
             endpoints,
             [
-                "https://elementalcollision.github.io/cgui-visual/updates/latest.json",
                 "https://elementalcollision.github.io/quayside/updates/latest.json",
+                "https://elementalcollision.github.io/cgui-visual/updates/latest.json",
             ]
         );
     }

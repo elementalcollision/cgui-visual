@@ -1,10 +1,22 @@
 name: Bump Homebrew tap
 
-# After a release is published, bump the Homebrew cask in the
-# elementalcollision/homebrew-cgui-visual tap to the new version and the
+# After a release is published, regenerate the Homebrew cask in the
+# elementalcollision/homebrew-cgui-visual tap with the new version and the
 # published .dmg's sha256. Keeps the tap in lockstep with releases so it
-# never drifts behind — it sat at 0.2.4 while the app was already at
-# 0.5.0 before this was automated.
+# never drifts behind.
+#
+# The WHOLE cask is rendered from the template in the "Render cask" step
+# below (only version + sha256 vary per release), not patched in place.
+# That makes the 1.0.0 rename from `cgui-visual` to `quayside` atomic with
+# the release: the first run writes Casks/quayside.rb, deletes the legacy
+# Casks/cgui-visual.rb, and ensures cask_renames.json maps
+# "cgui-visual": "quayside" so existing installs migrate. Later runs just
+# re-render the same file with a new version/sha256 (idempotent).
+#
+# The tap repository deliberately keeps its name: Homebrew 7 follows a
+# renamed tap's GitHub redirect but then clears its trust, so every
+# existing user would have to `brew trust` it again. A cask rename inside
+# the same tap needs no new trust.
 #
 # Trigger model mirrors updater-manifest.yml: the PRIMARY path is the
 # explicit `workflow_dispatch` fired from release.yml's publish-release
@@ -62,12 +74,19 @@ jobs:
             echo "::error::no universal.dmg asset found on release $TAG"
             exit 1
           fi
+          # The cask template hardcodes this file name; refuse to publish
+          # a cask whose url would 404 (e.g. a pre-rename cgui_ asset).
+          DMG_NAME=$(basename "$DMG_URL")
+          if [ "$DMG_NAME" != "Quayside_${VER}_universal.dmg" ]; then
+            echo "::error::unexpected dmg asset name '$DMG_NAME' (expected Quayside_${VER}_universal.dmg); update the cask template in this workflow."
+            exit 1
+          fi
           echo "Downloading $DMG_URL"
-          curl -sfL "$DMG_URL" -o cgui.dmg
-          SHA=$(shasum -a 256 cgui.dmg | awk '{print $1}')
+          curl -sfL "$DMG_URL" -o quayside.dmg
+          SHA=$(shasum -a 256 quayside.dmg | awk '{print $1}')
           echo "version=$VER" >> "$GITHUB_OUTPUT"
           echo "sha256=$SHA" >> "$GITHUB_OUTPUT"
-          echo "Resolved cgui-visual $VER  sha256=$SHA"
+          echo "Resolved quayside $VER  sha256=$SHA"
 
       - name: Checkout tap
         uses: actions/checkout@v7
@@ -76,19 +95,63 @@ jobs:
           token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
           path: tap
 
-      - name: Rewrite cask version + sha256
+      - name: Render cask + migration files
         env:
           VER: ${{ steps.rel.outputs.version }}
           SHA: ${{ steps.rel.outputs.sha256 }}
         run: |
           set -euo pipefail
-          CASK=tap/Casks/cgui-visual.rb
-          # Anchored to the leading two-space indent: exactly one version
-          # and one sha256 line live at the top of the cask.
-          sed -i -E "s/^  version \".*\"/  version \"${VER}\"/" "$CASK"
-          sed -i -E "s/^  sha256 \".*\"/  sha256 \"${SHA}\"/" "$CASK"
-          echo "--- head of updated cask ---"
-          head -5 "$CASK"
+          mkdir -p tap/Casks
+
+          # Full cask template. Only @VERSION@ and @SHA256@ vary; the
+          # quoted heredoc keeps Ruby's #{version} interpolation literal.
+          cat > tap/Casks/quayside.rb <<'CASK'
+          cask "quayside" do
+            version "@VERSION@"
+            sha256 "@SHA256@"
+
+            url "https://github.com/elementalcollision/quayside/releases/download/v#{version}/Quayside_#{version}_universal.dmg"
+            name "Quayside"
+            desc "Desktop GUI for Apple's container runtime"
+            homepage "https://github.com/elementalcollision/quayside"
+
+            livecheck do
+              url :url
+              strategy :github_latest
+            end
+
+            auto_updates true
+            depends_on macos: :tahoe
+
+            app "Quayside.app"
+
+            zap trash: [
+              "~/.config/cgui-gui",
+              "~/Library/Application Support/dev.cgui.gui",
+              "~/Library/Caches/dev.cgui.gui",
+              "~/Library/Logs/dev.cgui.gui",
+              "~/Library/Preferences/dev.cgui.gui.plist",
+              "~/Library/WebKit/dev.cgui.gui",
+            ]
+          end
+          CASK
+          sed -i.bak -e "s/@VERSION@/${VER}/" -e "s/@SHA256@/${SHA}/" tap/Casks/quayside.rb
+          rm -f tap/Casks/quayside.rb.bak
+
+          # Legacy cask: removed in the same commit as quayside.rb is added.
+          rm -f tap/Casks/cgui-visual.rb
+
+          # cask_renames.json tells Homebrew that the old token is now
+          # `quayside`. Merge rather than overwrite so other entries survive.
+          RENAMES=tap/cask_renames.json
+          [ -f "$RENAMES" ] || echo '{}' > "$RENAMES"
+          jq -S '. + {"cgui-visual": "quayside"}' "$RENAMES" > "$RENAMES.new"
+          mv "$RENAMES.new" "$RENAMES"
+
+          echo "--- tap/Casks/quayside.rb (head) ---"
+          head -5 tap/Casks/quayside.rb
+          echo "--- tap/cask_renames.json ---"
+          cat "$RENAMES"
 
       - name: Commit + push if changed
         working-directory: tap
@@ -97,13 +160,15 @@ jobs:
         run: |
           set -euo pipefail
           # Idempotent: re-running on an already-bumped release is a no-op
-          # rather than an empty commit.
-          if git diff --quiet; then
+          # rather than an empty commit. `status --porcelain` (not `diff`)
+          # so a brand-new untracked quayside.rb counts as a change.
+          if [ -z "$(git status --porcelain)" ]; then
             echo "Cask already at ${VER} — nothing to do."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Casks/cgui-visual.rb
-          git commit -m "cgui-visual ${VER}"
+          # -A also stages the deletion of Casks/cgui-visual.rb.
+          git add -A Casks cask_renames.json
+          git commit -m "quayside ${VER}"
           git push
