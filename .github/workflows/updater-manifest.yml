@@ -15,9 +15,11 @@ name: Updater manifest
 #     }
 #   }
 #
-# The `tauri-action` release job uploads `cgui_<ver>_universal.app.tar.gz`
-# and `cgui_<ver>_universal.app.tar.gz.sig` (the minisign signature) to
-# the GitHub Release. This workflow stitches them into the manifest.
+# The `tauri-action` release job uploads `Quayside_<ver>_universal.app.tar.gz`
+# and `Quayside_<ver>_universal.app.tar.gz.sig` (the minisign signature) to
+# the GitHub Release (named `{productName}_{ver}_universal...`; releases
+# before 1.0.0 used the old `cgui_` prefix). The matching below is by
+# `universal.app.tar.gz` suffix only, so it is independent of productName. This workflow stitches them into the manifest.
 #
 # Setup:
 #   1. Repo Settings → Pages → Source: GitHub Actions
