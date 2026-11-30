@@ -1,6 +1,6 @@
 {
-  "name": "cgui-gui",
-  "description": "Desktop GUI for Apple's container runtime (cgui)",
+  "name": "quayside",
+  "description": "Quayside: desktop GUI for Apple's container runtime",
   "private": true,
   "version": "0.7.4",
   "type": "module",

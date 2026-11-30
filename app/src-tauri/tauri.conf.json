@@ -29,9 +29,9 @@
     "active": true,
     "targets": ["app", "dmg"],
     "publisher": "elementalcollision",
-    "homepage": "https://github.com/elementalcollision/cgui",
+    "homepage": "https://github.com/elementalcollision/quayside",
     "shortDescription": "Visual GUI for Apple's container runtime",
-    "longDescription": "cgui is a desktop GUI front-end for Apple's `container` CLI. Inspect containers, images, volumes, networks, and stacks; stream logs; pull images; run Trivy scans; and check for component updates.",
+    "longDescription": "Quayside is a desktop GUI front-end for Apple's `container` CLI. Inspect containers, images, volumes, networks, and stacks; stream logs; pull images; run Trivy scans; and check for component updates.",
     "category": "DeveloperTool",
     "copyright": "Copyright (c) 2026 elementalcollision. MIT License.",
     "icon": [
