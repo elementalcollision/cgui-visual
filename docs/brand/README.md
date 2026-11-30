@@ -72,8 +72,10 @@ links are GitHub API asset URLs, which return metadata rather than the update.
    `brew trust` it again. New installs use
    `brew install --cask elementalcollision/cgui-visual/quayside`.
 5. Update the README, the docs, the badges and the update address in
-   `app/README.md`. Once every copy in use is past 0.7.4, the old address can
-   be dropped from the updater list.
+   `app/README.md` (#118). From 1.0.0 the updater lists the `quayside`
+   address first, because the old one returns 404 after the rename; the old
+   one stays only as a fallback and can be dropped in a later release.
+   Copies already in use are unaffected: 0.7.4 lists both addresses.
 6. Test on rename day before announcing:
    - a 0.7.4 install must find the rename release through the second address;
    - a copy not installed by Homebrew must rename itself from `cgui.app` to
