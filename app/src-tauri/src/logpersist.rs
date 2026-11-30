@@ -107,7 +107,7 @@
 //! The same argument covers a stopped container: a one-shot `logs <id>`
 //! (no `-f`) replays the run to its end; skipping to P and persisting the
 //! rest completes it (`log_runs.complete` records that, so it is done once
-//! per run, even across restarts of cgui).
+//! per run, even across restarts of Quayside).
 //!
 //! # Restarts between polls
 //!
@@ -148,7 +148,7 @@
 //!   * if the old run's last lines and the new run's first lines are the
 //!     same text, the wrap-up may count some of the old run's as the new
 //!     run's: that text is then stored once, under the new run;
-//!   * rows a follower holds when cgui quits or capture is switched off are
+//!   * rows a follower holds when Quayside quits or capture is switched off are
 //!     dropped; the next follower replays them from the log, unless the
 //!     container is restarted before then;
 //!   * a line `logs -f` split while following stays two rows (together,
@@ -719,7 +719,7 @@ struct FollowCtl {
 /// Rows a follower has read but not stored yet, oldest first, each with
 /// when it was read. A row is stored once a check that began after it was
 /// read has found the container still in the run (see "Restarts between
-/// polls"). Rows still held when the task is aborted (cgui quits, capture
+/// polls"). Rows still held when the task is aborted (Quayside quits, capture
 /// is switched off) are dropped; the run's log still has them, and the next
 /// follower replays them from the stored position.
 struct Unconfirmed {

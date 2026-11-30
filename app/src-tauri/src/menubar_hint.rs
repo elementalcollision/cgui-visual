@@ -14,7 +14,7 @@ pub fn should_show(already_shown: bool) -> bool {
 
 pub fn message(global_hotkey: &str) -> String {
     let mut s = String::from(
-        "cgui is still running in the menu bar. Click its menu bar icon, or open cgui \
+        "Quayside is still running in the menu bar. Click its menu bar icon, or open Quayside \
          again (Spotlight or Finder), to bring the window back.",
     );
     let hk = global_hotkey.trim();
@@ -33,7 +33,7 @@ pub fn on_hidden_by_close<R: Runtime>(app: &tauri::AppHandle<R>) {
     let shown = app
         .notification()
         .builder()
-        .title("cgui is still running")
+        .title("Quayside is still running")
         .body(message(&prefs.global_hotkey))
         .show()
         .is_ok();

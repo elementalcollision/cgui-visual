@@ -39,7 +39,7 @@ export function SettingsModal({
           <SettingsToggle
             t={t}
             label="Menu-bar mode"
-            hint="Closing the main window hides it instead of quitting: cgui keeps running in the menu bar (the Dock icon is hidden while the window is hidden) and the tray icon shows the running container count. Use the tray's Show cgui to bring the window back, or Quit cgui to exit. If your menu bar hides the icon, open cgui again from Spotlight or Finder to bring the window back. When off, closing the window quits cgui. Takes effect immediately."
+            hint="Closing the main window hides it instead of quitting: Quayside keeps running in the menu bar (the Dock icon is hidden while the window is hidden) and the tray icon shows the running container count. Use the tray's Show Quayside to bring the window back, or Quit Quayside to exit. If your menu bar hides the icon, open Quayside again from Spotlight or Finder to bring the window back. When off, closing the window quits Quayside. Takes effect immediately."
             value={menubarMode}
             onChange={setMenubarMode}
           />
@@ -80,7 +80,7 @@ export function SettingsModal({
           <SettingsToggle
             t={t}
             label="Save container logs in the background"
-            hint="Keeps one container logs process per running container (up to 32) so output is saved even while no Logs view is open, and stores it locally for 7 days. Containers that ran and exited while cgui was closed are caught up too. Boot logs are never saved. Takes effect immediately."
+            hint="Keeps one container logs process per running container (up to 32) so output is saved even while no Logs view is open, and stores it locally for 7 days. Containers that ran and exited while Quayside was closed are caught up too. Boot logs are never saved. Takes effect immediately."
             value={backgroundLogs}
             onChange={setBackgroundLogs}
           />

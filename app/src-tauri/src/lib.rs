@@ -32,8 +32,9 @@ use tauri::{
 };
 use tauri_plugin_notification::NotificationExt;
 
-// Icon embedded at compile time so the tray works in dev + bundled builds.
-const TRAY_ICON_PNG: &[u8] = include_bytes!("../icons/32x32.png");
+// Template icon (black on transparency, 36x36 = 18pt @2x); macOS tints it for
+// light/dark menu bars. Embedded at compile time so it works in dev + bundles.
+const TRAY_ICON_PNG: &[u8] = include_bytes!("../icons/tray-template.png");
 
 // Format the running container count for the tray title. Empty string when
 // the runtime isn't reachable so we don't show a stale 0.
@@ -306,7 +307,7 @@ pub fn run() {
             // copy / paste in form fields and the embedded terminal),
             // so we always include it. Window submenu rounds out the
             // standard macOS conventions users expect from a Cocoa app.
-            let app_submenu = SubmenuBuilder::new(app, "cgui")
+            let app_submenu = SubmenuBuilder::new(app, "Quayside")
                 .about(None)
                 .separator()
                 .item(&MenuItem::with_id(
@@ -366,10 +367,10 @@ pub fn run() {
             // On left click we toggle the main window (show + focus, or hide
             // if already foregrounded). The "Show" menu item does the same.
             let tray_icon = Image::from_bytes(TRAY_ICON_PNG)?;
-            let show_item = MenuItem::with_id(app, "show", "Show cgui", true, None::<&str>)?;
-            let hide_item = MenuItem::with_id(app, "hide", "Hide cgui", true, None::<&str>)?;
+            let show_item = MenuItem::with_id(app, "show", "Show Quayside", true, None::<&str>)?;
+            let hide_item = MenuItem::with_id(app, "hide", "Hide Quayside", true, None::<&str>)?;
             let count_item = MenuItem::with_id(app, "count", "Containers: —", false, None::<&str>)?;
-            let quit_item = MenuItem::with_id(app, "quit", "Quit cgui", true, None::<&str>)?;
+            let quit_item = MenuItem::with_id(app, "quit", "Quit Quayside", true, None::<&str>)?;
             let menu = Menu::with_items(
                 app,
                 &[
@@ -488,7 +489,7 @@ pub fn run() {
                                         let _ = handle
                                             .notification()
                                             .builder()
-                                            .title("cgui — container exited")
+                                            .title("Quayside — container exited")
                                             .body(body)
                                             .show();
                                     }

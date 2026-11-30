@@ -8,13 +8,13 @@ use crate::model::{DoctorCheck, DoctorFix};
 
 const RUNTIME_BIN: &str = "container";
 
-/// Oldest Apple container release cgui supports.
+/// Oldest Apple container release Quayside supports.
 const MIN_CONTAINER_VERSION: &str = "1.4.1";
 
 pub async fn run() -> Vec<DoctorCheck> {
     let mut out: Vec<DoctorCheck> = Vec::new();
 
-    // 1. Active profile (always `container`; cgui is Apple-container-only).
+    // 1. Active profile (always `container`; Quayside is Apple-container-only).
     out.push(ok(format!("active profile: container → {RUNTIME_BIN}")));
 
     // 2. Runtime binary on PATH.
@@ -173,7 +173,7 @@ fn min_version_check(cli: Option<&str>) -> Option<DoctorCheck> {
         return None;
     }
     let mut c = err(format!(
-        "cgui needs Apple container {MIN_CONTAINER_VERSION} or later (found {cli})"
+        "Quayside needs Apple container {MIN_CONTAINER_VERSION} or later (found {cli})"
     ));
     c.fix = Some(DoctorFix::Url {
         label: "Open Apple container releases".into(),
@@ -285,7 +285,7 @@ mod tests {
         assert_eq!(c.warn, Some(false));
         assert!(c
             .text
-            .starts_with("cgui needs Apple container 1.4.1 or later"));
+            .starts_with("Quayside needs Apple container 1.4.1 or later"));
         assert!(min_version_check(Some("0.12.3")).is_some());
         assert!(min_version_check(Some("1.4.1")).is_none());
         assert!(min_version_check(Some("1.10.0")).is_none());

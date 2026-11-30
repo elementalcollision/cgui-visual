@@ -26,7 +26,7 @@ struct GhRelease {
 
 struct Component {
     /// Display label shown in the UpdateModal. Phrased so users don't
-    /// confuse a *companion-component* update with a cgui-visual
+    /// confuse a *companion-component* update with a Quayside
     /// self-update — the latter goes through tauri-plugin-updater
     /// + the latest.json manifest, not this code path.
     label: &'static str,
@@ -60,7 +60,7 @@ pub async fn check() -> Result<Vec<Update>, String> {
     let mut failed = 0usize;
     for c in COMPONENTS {
         // Skip silently when the companion isn't installed locally.
-        // The in-app self-updater handles cgui-visual's own updates
+        // The in-app self-updater handles Quayside's own updates
         // separately; this list is purely for companions on the host.
         let Some(installed) = installed_version(c).await else {
             continue;
