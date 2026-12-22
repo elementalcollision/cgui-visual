@@ -383,8 +383,7 @@ pub fn run() {
                 ],
             )?;
             let _tray = TrayIconBuilder::with_id("main")
-                .icon(tray_icon)
-                .icon_as_template(true)
+                .icon_templated(tray_icon)
                 .title(fmt_tray_title(None))
                 .menu(&menu)
                 .show_menu_on_left_click(false)

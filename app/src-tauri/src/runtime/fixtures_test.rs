@@ -48,7 +48,7 @@ macro_rules! set {
 }
 
 fn sets() -> Vec<Set> {
-    vec![set!("1.4.1"), set!("1.7.1")]
+    vec![set!("1.4.1"), set!("1.7.1"), set!("1.8.0")]
 }
 
 fn arr(s: &str) -> Vec<Value> {
