@@ -1432,9 +1432,11 @@ async fn create_volume_and_network_with_options() {
     .is_err());
 
     let net = g.track_network(&name("mk-net"));
-    // A pid-derived 192.168.X.0/24 keeps parallel/previous runs from colliding.
-    let octet = 100 + (std::process::id() % 100);
-    let subnet = format!("192.168.{octet}.0/24");
+    // Pid-derived, so parallel/previous runs don't collide. Not 192.168.X:
+    // OrbStack and Apple's own networks live there, and macOS refuses a clash
+    // (192.168.140.0/24 with OrbStack running). container 1.8.0 then retries
+    // for 20 s and holds up other network calls meanwhile.
+    let subnet = format!("10.231.{}.0/24", std::process::id() % 250);
     runtime::create_network(runtime::NetworkCreateArgs {
         name: net.clone(),
         subnet: Some(subnet.clone()),
