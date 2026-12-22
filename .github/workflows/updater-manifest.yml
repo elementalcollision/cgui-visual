@@ -58,6 +58,12 @@ jobs:
           # Pull the latest published release.
           REL=$(gh api repos/${{ github.repository }}/releases/latest)
           TAG=$(echo "$REL" | jq -r .tag_name)
+          # Every installed copy reads this file, so refuse to publish a
+          # version it can't parse. The current file stays live instead.
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::latest release has tag '$TAG', not a version like v1.2.3. Update file left unchanged; fix the release's tag and re-run this workflow."
+            exit 1
+          fi
           VER=${TAG#v}
           NOTES=$(echo "$REL" | jq -r .body | head -c 8192)
           PUBDATE=$(echo "$REL" | jq -r .published_at)
@@ -71,6 +77,15 @@ jobs:
             echo "::error::expected universal.app.tar.gz + .sig assets on release $TAG"
             exit 1
           fi
+
+          # The files must come from this release and carry its version.
+          case "$TARBALL_URL" in
+            */releases/download/"$TAG"/*_"$VER"_universal.app.tar.gz) ;;
+            *)
+              echo "::error::'$TARBALL_URL' doesn't belong to release $TAG. Update file left unchanged."
+              exit 1
+              ;;
+          esac
 
           SIG=$(curl -sfL "$SIG_URL")
 

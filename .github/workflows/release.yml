@@ -112,12 +112,26 @@ jobs:
       - uses: actions/github-script@v9
         with:
           script: |
-            await github.rest.repos.updateRelease({
+            // Restate the tag. Editing a draft's notes through the API
+            // without a tag_name makes GitHub forget it, and the release
+            // then goes out as `untagged-…`, which breaks the update file
+            // and every download link (this happened to 1.0.0).
+            const tag = context.ref.replace('refs/tags/', '');
+            if (!/^v\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(tag)) {
+              core.setFailed(`Not publishing: '${tag}' is not a version tag like v1.2.3.`);
+              return;
+            }
+            const { data } = await github.rest.repos.updateRelease({
               owner: context.repo.owner,
               repo: context.repo.repo,
               release_id: '${{ needs.draft-release.outputs.release_id }}',
+              tag_name: tag,
               draft: false,
             });
+            // Failing here stops the update file and Homebrew steps below.
+            if (data.tag_name !== tag) {
+              core.setFailed(`Published as '${data.tag_name}' instead of '${tag}'. Fix the release's tag, then run updater-manifest.yml and tap-bump.yml by hand.`);
+            }
       # GitHub's anti-recursion guard suppresses the implicit `release:
       # published` event that the step above would normally fire (because
       # it's signed by GITHUB_TOKEN, not a human). `workflow_dispatch` is
