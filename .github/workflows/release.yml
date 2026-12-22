@@ -43,7 +43,7 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               tag_name: tag,
-              name: `cgui ${tag}`,
+              name: `Quayside ${tag}`,
               draft: true,
               prerelease: false,
               generate_release_notes: true,

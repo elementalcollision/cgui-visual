@@ -47,14 +47,14 @@ and need a manual reinstall. The release-file `latest.json` (the
 `releases/latest/download/` link) can't serve as a fallback: its download
 links are GitHub API asset URLs, which return metadata rather than the update.
 
-### Step 2: the rename release (next major)
+### Step 2: the rename release (1.0.0)
 
 1. Rename the repository `cgui-visual` → `quayside`. Never create a new
    repository called `cgui-visual` afterwards: that would break GitHub's
    redirects.
 2. Check that Pages now serves `…/quayside/updates/latest.json` and that the
    old address returns 404 (re-run `updater-manifest.yml` if needed).
-3. In the app:
+3. In the app (done in #116):
    - `productName` and window title → Quayside;
    - the Dock icon from `quayside-icon.svg` (`npm run icons`);
    - the in-app logo;
@@ -63,24 +63,37 @@ links are GitHub API asset URLs, which return metadata rather than the update.
    Keep the bundle id `dev.cgui.gui` and the config folders `~/.config/cgui`
    and `~/.config/cgui-gui`, so settings, log history and macOS permissions
    carry over.
-4. Homebrew:
-   - rename the tap `homebrew-cgui-visual` → `homebrew-quayside`;
-   - rename the cask `cgui-visual` → `quayside`, with a `cask_renames.json`
-     entry so `brew upgrade` migrates;
-   - update `tap-bump.yml`.
+4. Homebrew: `tap-bump.yml` does this with the release. Its first 1.0.0 run
+   writes `Casks/quayside.rb`, deletes `Casks/cgui-visual.rb` and adds a
+   `cask_renames.json` entry (`"cgui-visual": "quayside"`), all in one commit.
+   The next `brew update` then moves installed copies to the new name.
+   The tap repository keeps its name, `homebrew-cgui-visual`: Homebrew 7
+   clears the trust of a renamed tap, so every existing user would have to
+   `brew trust` it again. New installs use
+   `brew install --cask elementalcollision/cgui-visual/quayside`.
 5. Update the README, the docs, the badges and the update address in
-   `app/README.md`. Once every copy in use is past 0.7.4, the old address can
-   be dropped from the updater list.
-6. Test on rename day before announcing: a 0.7.4 install must find the
-   rename release through the second address.
+   `app/README.md` (#118). From 1.0.0 the updater lists the `quayside`
+   address first, because the old one returns 404 after the rename; the old
+   one stays only as a fallback and can be dropped in a later release.
+   Copies already in use are unaffected: 0.7.4 lists both addresses.
+6. Test on rename day before announcing:
+   - a 0.7.4 install must find the rename release through the second address;
+   - a copy not installed by Homebrew must rename itself from `cgui.app` to
+     `Quayside.app` in `/Applications` after the in-app update;
+   - the first release run must have produced `Quayside_1.0.0_universal.*`
+     assets and the new cask.
 
-### Open decisions
+### Decisions (2026-11-30)
 
+- **Version:** the rename release is 1.0.0.
 - **The app's file name after an in-app update.** The updater replaces the
-  bundle's contents but keeps its path, so in-app updaters keep
-  `/Applications/cgui.app`: the menus say Quayside, but Finder, Spotlight and
-  Launchpad list "cgui". Either the app renames its own bundle on first
-  launch after the update, or the mismatch is accepted and documented.
-  Homebrew users get the new name through the cask migration.
-- **The `cgui` TUI** (elementalcollision/cgui): rename it too, or keep it
-  as is.
+  bundle's contents but keeps its path, so in-app updates would keep
+  `/Applications/cgui.app`. The app therefore renames its own bundle to
+  `Quayside.app` on first launch (`bundle_rename.rs`, #115). It leaves
+  Homebrew installs alone, because Homebrew's record expects `cgui.app` and
+  its next upgrade would fail. Homebrew users get the new name with
+  `brew reinstall --cask quayside`.
+- **The `cgui` TUI** (elementalcollision/cgui) keeps its name. Text that
+  refers to it, its `cgui doctor` command and the shared `cgui-snapshot`
+  format stay "cgui".
+- **The Homebrew tap** keeps its repository name (see step 4).
