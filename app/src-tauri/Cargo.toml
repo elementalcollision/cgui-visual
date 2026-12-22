@@ -1,6 +1,6 @@
 [package]
 name = "app"
-version = "0.7.4"
+version = "1.0.0"
 description = "Quayside: desktop GUI for Apple's container runtime"
 authors = ["elementalcollision"]
 edition = "2021"
