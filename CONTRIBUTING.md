@@ -12,8 +12,8 @@ Apple's [`container`](https://github.com/apple/container) runtime; it ships
 #   - Node 18+
 #   - Rust 1.88+
 #   - Apple's `container` CLI on PATH (optional — fixtures are used as fallback)
-git clone https://github.com/elementalcollision/cgui-visual.git
-cd cgui-visual/app
+git clone https://github.com/elementalcollision/quayside.git
+cd quayside/app
 npm install
 npm run tauri dev
 ```

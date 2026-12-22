@@ -1,6 +1,6 @@
 # Architecture
 
-cgui-visual is a Tauri 2 desktop app (macOS only). The React/TypeScript
+Quayside (formerly cgui-visual) is a Tauri 2 desktop app (macOS only). The React/TypeScript
 frontend renders the UI; the Rust backend shells out to Apple's `container`
 CLI and pushes results to the frontend over Tauri commands and events. There
 is no daemon or server of its own.
