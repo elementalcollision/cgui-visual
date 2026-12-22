@@ -90,7 +90,7 @@ Fonts (Inter, JetBrains Mono) ship inside the app and the Content Security Polic
 
 ## Compatibility
 
-Requires Apple `container` **1.4.1 or later** (Doctor flags anything older). Tested with 1.4.1 and 1.7.1 on macOS 26.7 and macOS 27.2.
+Requires Apple `container` **1.4.1 or later** (Doctor flags anything older). Tested with 1.4.1, 1.7.1 and 1.8.0 on macOS 26.7 and macOS 27.2.
 
 Some features need a newer CLI and are disabled, with an explanatory tooltip, when the detected version is too old:
 
